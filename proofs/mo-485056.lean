@@ -60,7 +60,7 @@ private theorem C_deriv (x : State) (t : ℝ) : HasDerivAt (C x) (B x t - 3 * C 
 
 private theorem heat_zero (x : State) : heatPath x 0 = x := by
   ext i
-  fin_cases i <;> norm_num [heatPath,E,B,C,z₃,K,J,mode] <;> ring
+  fin_cases i <;> norm_num [heatPath,E,B,C,z₃,K,J,mode] <;> ring_nf <;> rfl
 
 private theorem heat_deriv (x : State) (t : ℝ) :
     HasDerivAt (heatPath x) (affineField (heatPath x t)) t := by
@@ -108,7 +108,7 @@ private theorem J_nonneg {s : ℝ} (hs : 0 ≤ s) : 0 ≤ J s := by
 
 private theorem coefficient_le_one {s : ℝ} (hs : 0 ≤ s) : K s + 2 * J s ≤ 1 := by
   have hd (t : ℝ) : HasDerivAt (fun u => K u + 2 * J u) (-2 * J t) t := by
-    convert (K_deriv t).add ((J_deriv t).const_mul 2) using 1 <;> ring
+    convert (K_deriv t).add ((J_deriv t).const_mul 2) using 1 <;> first | rfl | ring
   have hm : AntitoneOn (fun t => K t + 2 * J t) (Ici 0) :=
     antitoneOn_of_deriv_nonpos (convex_Ici 0)
       (fun t _ => (hd t).continuousAt.continuousWithinAt)
